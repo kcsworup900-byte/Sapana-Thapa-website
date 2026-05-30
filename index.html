@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healing</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_PROJECT.appspot.com",
+messagingSenderId: "123456789",
+appId: "YOUR_APP_ID"
+
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+</script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f6f2ff;
+overflow-x:hidden;
+color:#222;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(12px);
+z-index:999;
+box-shadow:0 5px 25px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+color:#7b4dff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:24px;
+}
+
+nav ul li button{
+border:none;
+background:none;
+cursor:pointer;
+font-size:16px;
+font-weight:500;
+color:#333;
+transition:0.3s;
+}
+
+nav ul li button:hover{
+color:#8e5dff;
+}
+
+.mobile-btn{
+display:none;
+padding:12px 16px;
+background:#8e5dff;
+color:white;
+border:none;
+border-radius:12px;
+font-size:20px;
+cursor:pointer;
+}
+
+.page{
+display:none;
+padding-top:90px;
+animation:fade 0.5s ease;
+}
+
+.active-page{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 8%;
+position:relative;
+
+background:
+linear-gradient(rgba(20,20,20,0.45),rgba(20,20,20,0.45)),
+url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1600&auto=format&fit=crop') center/cover;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.hero h1{
+font-size:75px;
+color:white;
+line-height:1.1;
+margin-bottom:25px;
+}
+
+.hero p{
+color:#eee;
+font-size:20px;
+line-height:2;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 38px;
+border:none;
+border-radius:60px;
+font-size:17px;
+cursor:pointer;
+transition:0.4s;
+font-weight:600;
+}
+
+.btn-primary{
+background:#9d6fff;
+color:white;
+box-shadow:0 10px 30px rgba(157,111,255,0.5);
+}
+
+.btn-secondary{
+background:white;
+color:#7b4dff;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+section{
+padding:100px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-size:52px;
+color:#7b4dff;
+margin-bottom:15px;
+}
+
+.section-title p{
+color:#666;
+line-height:1.9;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:40px 30px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.06);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+font-size:28px;
+color:#7b4dff;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.9;
+color:#555;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about-image img{
+width:100%;
+border-radius:35px;
+box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+.about-text h3{
+font-size:42px;
+color:#7b4dff;
+margin-bottom:20px;
+}
+
+.about-text p{
+line-height:2;
+margin-bottom:20px;
+color:#555;
+}
+
+.form-box{
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.06);
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:18px;
+border:none;
+background:#f5f1ff;
+margin-bottom:20px;
+border-radius:18px;
+outline:none;
+}
+
+.checkbox-group{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:20px;
+margin-bottom:20px;
+}
+
+.checkbox-group label{
+background:#f5f1ff;
+padding:15px;
+border-radius:15px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+footer{
+background:#1d1333;
+color:white;
+text-align:center;
+padding:50px 20px;
+margin-top:80px;
+}
+
+@media(max-width:950px){
+
+.hero h1{
+font-size:52px;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+nav ul{
+position:fixed;
+top:80px;
+right:-100%;
+width:250px;
+height:100vh;
+background:white;
+flex-direction:column;
+padding:40px;
+transition:0.4s;
+}
+
+nav ul.show{
+right:0;
+}
+
+.mobile-btn{
+display:block;
+}
+
+.checkbox-group{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">Healing</div>
+
+<ul id="navMenu">
+
+<li><button onclick="showPage('homePage')">Home</button></li>
+
+<li><button onclick="showPage('aboutPage')">About</button></li>
+
+<li><button onclick="showPage('healingPage')">Healing</button></li>
+
+<li><button onclick="showPage('servicesPage')">Services</button></li>
+
+<li><button onclick="showPage('forumPage')">Forum</button></li>
+
+<li><button onclick="showPage('formPage')">Book Session</button></li>
+
+<li><button onclick="showPage('contactPage')">Contact</button></li>
+
+<li><button onclick="showPage('faqPage')">FAQ</button></li>
+
+</ul>
+
+<button class="mobile-btn" onclick="toggleMenu()">☰</button>
+
+</nav>
+
+<!-- HOME PAGE -->
+
+<div class="page active-page" id="homePage">
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Healing</h1>
+
+<p>
+
+Helping clients release emotional heaviness, panic energy, anxiety, overthinking, and restore inner balance through guided healing sessions.
+
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn btn-primary" onclick="showPage('formPage')">
+Book Session
+</button>
+
+<button class="btn btn-secondary" onclick="showPage('aboutPage')">
+Learn More
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="section-title">
+
+<h2>Welcome</h2>
+
+<p>
+
+A calm space dedicated to emotional release, grounding, spiritual protection, and personal growth.
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Emotional Release</h3>
+
+<p>
+
+Release stored emotional heaviness and regain a sense of peace and clarity.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Inner Balance</h3>
+
+<p>
+
+Restore energetic balance and reconnect with a calmer state of mind.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Healing Support</h3>
+
+<p>
+
+Guided healing sessions focused on relaxation, awareness, and emotional well-being.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- ABOUT PAGE -->
+
+<div class="page" id="aboutPage">
+
+<section>
+
+<div class="section-title">
+
+<h2>About Healing</h2>
+
+<p>
+
+Healing sessions are designed to support emotional balance, grounding, relaxation, and personal healing.
+
+</p>
+
+</div>
+
+<div class="about-grid">
+
+<div class="about-image">
+
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+<div class="about-text">
+
+<h3>Our Approach</h3>
+
+<p>
+
+Each session focuses on creating a safe and peaceful environment where clients can relax and release emotional stress.
+
+</p>
+
+<p>
+
+The process includes preparation, awareness, energetic work, grounding, and positive affirmations.
+
+</p>
+
+<p>
+
+The goal is to help clients feel calmer, lighter, and more balanced.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+<!-- HEALING PAGE -->
+
+<div class="page" id="healingPage">
+
+<section>
+
+<div class="section-title">
+
+<h2>Healing Process</h2>
+
+<p>
+
+Designed for repeated panic attacks, fear, anxiety, overthinking, emotional heaviness, and nervous system imbalance.
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Step 1</h3>
+
+<p>
+
+Sacred preparation. Protection rituals, calming breathwork, and mantra chanting create a safe healing environment.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Step 2</h3>
+
+<p>
+
+Panic Energy Identification. The client observes where panic and emotional heaviness are stored in the body.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Step 3</h3>
+
+<p>
+
+Energy Extraction. Guided healing techniques help release fear, pressure, panic sensations, and emotional heaviness.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Step 4</h3>
+
+<p>
+
+Activation and Transformation. Healing movements and mantra vibrations help dissolve trapped emotional energy.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Step 5</h3>
+
+<p>
+
+Energy Reprogramming and Sealing. Positive healing energy is placed into the body to encourage balance and protection.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Affirmation</h3>
+
+<p>
+
+"I am protected, I am calm, my mind is safe, my energy is balanced."
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- SERVICES PAGE -->
+
+<div class="page" id="servicesPage">
+
+<section>
+
+<div class="section-title">
+
+<h2>Healing Sessions</h2>
+
+<p>
+
+Choose a session that best matches your healing journey.
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Basic Session</h3>
+
+<p>
+
+30 minute healing session focused on emotional relief and relaxation.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Deep Emotional Release</h3>
+
+<p>
+
+45–60 minute session designed for deeper emotional patterns and stress release.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>7-Day Healing Cycle</h3>
+
+<p>
+
+A structured healing cycle for ongoing emotional support and chronic panic patterns.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- COMMUNITY FORUM -->
+
+<div class="page" id="forumPage">
+
+<section>
+
+<div class="section-title">
+
+<h2>Healing Community Forum</h2>
+
+<p>
+
+Share experiences, encouragement, and healing journeys with the community.
+
+</p>
+
+</div>
+
+<div class="form-box">
+
+<h3>Create Post</h3>
+
+<input
+type="text"
+id="forumName"
+placeholder="Your Name">
+
+<textarea
+id="forumMessage"
+placeholder="Share your experience">
+</textarea>
+
+<button
+class="btn btn-primary"
+onclick="submitForumPost()">
+
+Post Message
+
+</button>
+
+</div>
+
+<br><br>
+
+<div id="forumPosts"></div>
+
+</section>
+
+</div>
+
+<!-- HEALING INTAKE FORM -->
+
+<div class="page" id="formPage">
+
+<section>
+
+<div class="section-title">
+
+<h2>Healing Client Intake Form</h2>
+
+<p>
+
+Please complete the form before your healing session.
+
+</p>
+
+</div>
+
+<div class="form-box">
+
+<h3>Personal Information</h3>
+
+<input type="text" id="fullName" placeholder="Full Name">
+
+<input type="text" id="dob" placeholder="Date of Birth">
+
+<input type="text" id="gender" placeholder="Gender">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<input type="email" id="email" placeholder="Email Address">
+
+<input type="text" id="emergency" placeholder="Emergency Contact">
+
+<h3>Which type of healing session are you seeking?</h3>
+
+<div class="checkbox-group">
+
+<label><input type="checkbox"> Panic Attack Relief</label>
+
+<label><input type="checkbox"> Emotional Healing</label>
+
+<label><input type="checkbox"> Anxiety and Overthinking</label>
+
+<label><input type="checkbox"> Energy Cleansing</label>
+
+<label><input type="checkbox"> Trauma Release</label>
+
+<label><input type="checkbox"> Spiritual Balancing</label>
+
+<label><input type="checkbox"> Other</label>
+
+</div>
+
+<h3>Emotional & Energy Assessment</h3>
+
+<textarea
+id="experience"
+placeholder="Please describe what you are currently experiencing">
+</textarea>
+
+<h3>How Long Have You Been Experiencing This Issue?</h3>
+
+<select id="duration">
+
+<option>Few Days</option>
+
+<option>Few Weeks</option>
+
+<option>Few Months</option>
+
+<option>More Than 1 Year</option>
+
+</select>
+
+<h3>Physical & Emotional Symptoms</h3>
+<p> please tick any symptoms you experience regularly  <p>
+<div class="checkbox-group">
+
+<label><input type="checkbox"> Panic Attacks</label>
+
+<label><input type="checkbox"> Fear or Anxiety</label>
+
+<label><input type="checkbox"> Heavy Chest Feeling</label>
+
+<label><input type="checkbox"> Overthinking</label>
+
+<label><input type="checkbox"> Sleep Disturbance</label>
+
+<label><input type="checkbox"> Emotional Heaviness</label>
+
+<label><input type="checkbox"> Low Energy</label>
+
+<label><input type="checkbox"> Sudden Crying</label>
+
+<label><input type="checkbox"> Stress or Nervousness</label>
+
+<label><input type="checkbox"> Negative Thoughts</label>
+
+<label><input type="checkbox"> Other</label>
+
+</div>
+<h3>Spiritual Background</h3>
+<p> do you practice any spiritual activities? <p>
+<div class="checkbox-group">
+
+<label><input type="checkbox"> Meditation</label>
+
+<label><input type="checkbox"> Prayer</label>
+
+<label><input type="checkbox"> Mantra Chanting</label>
+
+<label><input type="checkbox"> Reiki / Energy Healing</label>
+
+<label><input type="checkbox"> Yoga</label>
+
+<label><input type="checkbox"> None</label>
+
+<label><input type="checkbox"> Other</label>
+
+</div>
+
+<h3>Healing readiness Confirmation</h3>
+<p> please confirm the folllowing: <p>
+<div class="checkbox-group">
+
+<label><input type="checkbox">
+I am joining this session willingly
+</label>
+
+<label><input type="checkbox">
+I understand this is a spiritual and energetic healing practice
+</label>
+
+<label><input type="checkbox">
+I understand results may vary from person to person
+</label>
+
+<label><input type="checkbox">
+I confirm I am mentally prepared for emotional release work
+</label>
+
+<label><input type="checkbox">
+I agree to follow the practitioner's session guideline
+</label>
+
+<label><input type="checkbox">
+I understand this session is not a replacement for medical or psychological treatment
+</label>
+
+<label><input type="checkbox">
+I agree to remain respectful during the healing session
+</label>
+
+</div>
+
+<h3>Protection & Energy Consent</h3>
+<p> i understand that the practitioiner may perform :<p>
+<div class="checkbox-group">
+
+<label><input type="checkbox">
+Energy Cleansing
+</label>
+
+<label><input type="checkbox">
+Protection Rituals
+</label>
+
+<label><input type="checkbox">
+Mantra Chanting
+</label>
+
+<label><input type="checkbox">
+Visualization Techniques
+</label>
+
+<label><input type="checkbox">
+Spiritual Grounding Practices
+</label>
+
+<label><input type="checkbox">
+Yes, I consent to these practices
+</label>
+
+</div>
+
+<h3>Health Declaration</h3>
+
+<p>
+Are you currently under medical or psychological treatment?
+</p>
+
+<br>
+
+<label>
+<input type="radio" name="treatment" value="Yes">
+Yes
+</label>
+
+<br><br>
+
+<label>
+<input type="radio" name="treatment" value="No">
+No
+</label>
+
+<br><br>
+
+<input
+type="text"
+id="medicalDetails"
+placeholder="If yes, please specify">
+
+<br>
+<h3>
+Session Guidelines    
+<h3>
+<p>
+before the session, I agree too : 
+
+<p>
+<p>
+1. stay hydrated 
+2. avoid alcohol / intoxicants before healing 
+3. sit in a calm and quiet environment 
+4. maintain respectful communication
+5. inform the practioner if I feel discomfort.    
+<p>
+<input type="checkbox" name= consent value = "i agree">
+I agree
+
+<h3>I voluntarily agree to participate in the healing session and understand that this 
+    practice is intended for spiritual relaxation, emotional support and energetic welbeing.
+<h3>
+<input type ="checkbox" name= "consent" value = yes/no>
+i agree
+
+<button
+class="btn btn-primary"
+onclick="submitHealingForm()">
+
+Submit Healing Form
+
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- CONTACT PAGE -->
+
+<div class="page" id="contactPage">
+
+<section>
+
+<div class="section-title">
+
+<h2>Contact</h2>
+
+<p>
+
+Get in touch to ask questions or book a healing session.
+
+</p>
+
+</div>
+
+<div class="form-box">
+
+<h3>Contact Information</h3>
+
+<p><strong>Email:</strong>
+infohealingsecrets@gmail.com
+</p>
+
+<br>
+
+<p><strong>Session Booking:</strong>
+Available by appointment.
+</p>
+
+<br>
+
+<a
+href="mailto:infohealingsecrets@gmail.com"
+class="btn btn-primary">
+
+Email Us
+
+</a>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- FAQ PAGE -->
+
+<div class="page" id="faqPage">
+
+<section>
+
+<div class="section-title">
+
+<h2>Frequently Asked Questions</h2>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>What is Healing?</h3>
+
+<p>
+
+Healing focuses on emotional release, relaxation, grounding, and personal balance.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Can beginners join?</h3>
+
+<p>
+
+Yes. No previous experience is required.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>How long are sessions?</h3>
+
+<p>
+
+Sessions range from 30 minutes to 60 minutes depending on the type selected.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Is this medical treatment?</h3>
+
+<p>
+
+No. Healing sessions are not a replacement for professional medical or psychological care.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Healing</h2>
+
+<br>
+
+<p>
+
+Healing • Peace • Balance • Emotional Release
+
+</p>
+
+<br>
+
+<p>
+
+infohealingsecrets@gmail.com
+
+</p>
+
+</footer>
+
+<script>
+
+/* PAGE SWITCHING */
+
+function showPage(pageId){
+
+let pages=document.querySelectorAll('.page');
+
+pages.forEach(page=>{
+
+page.classList.remove('active-page');
+
+});
+
+document.getElementById(pageId)
+.classList.add('active-page');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+document.getElementById('navMenu')
+.classList.toggle('show');
+
+}
+
+/* HEALING FORM */
+
+function submitHealingForm(){
+eee
+alert(
+'Healing Form Submitted Successfully'
+);
+eee
+}ee
+
+/* FORUM */
+
+function submitForumPost(){
+
+let name=
+document.getElementById('forumName').value;
+
+let message=
+document.getElementById('forumMessage').value;
+
+if(name==='' || message===''){
+
+alert('Please fill all fields');
+
+return;
+
+}
+
+let forumContainer=
+document.getElementById('forumPosts');
+
+let newPost=document.createElement('div');
+
+newPost.className='card';
+
+newPost.innerHTML=
+
+'<h3>'+name+'</h3>' +
+'<p>'+message+'</p>';
+
+forumContainer.prepend(newPost);
+
+document.getElementById('forumName').value='';
+document.getElementById('forumMessage').value='';
+
+}
+
+</script>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const formData = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    message: document.getElementById("message").value
+  };
+
+  await fetch("https://YOUR-BACKEND-URL/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(formData)
+  });
+
+  alert("Sent!");
+});
+</script>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const formData = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    message: document.getElementById("message").value
+  };
+
+  await fetch("https://YOUR-BACKEND-URL/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(formData)
+  });
+
+  alert("Sent!");
+});
+</script>
+
+</body>
+</html>
